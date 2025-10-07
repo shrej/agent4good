@@ -1,0 +1,56 @@
+.pretty-card {
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f7f9fb 100%);
+    overflow: hidden;
+}
+
+.icon-wrap {
+    background: #0176d3;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slds-card__header {
+    background: linear-gradient(135deg, rgba(1, 118, 211, 0.08), rgba(1, 118, 211, 0.02));
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.slds-card__body {
+    background: transparent;
+}
+
+.slds-card__footer {
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+}
+
+:host {
+    display: block;
+}
+
+/* Experience Cloud safe spacing adjustments */
+:host .slds-card {
+    margin: 0;
+}
+
+lightning-input {
+    --slds-c-input-color-border: #d0d5dd;
+    --slds-c-input-shadow: 0 1px 2px rgba(16,24,40,0.05);
+}
+
+lightning-button[variant='brand'] {
+    --slds-c-button-brand-color-background: #0176d3;
+    --slds-c-button-brand-color-border: #0176d3;
+    --slds-c-button-brand-color-background-hover: #0356a5;
+    --slds-c-button-brand-color-border-hover: #0356a5;
+}
+
+/* Responsive tweaks */
+@media (max-width: 48rem) {
+    .pretty-card {
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+}

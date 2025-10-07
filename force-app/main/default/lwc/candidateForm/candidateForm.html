@@ -1,0 +1,113 @@
+<template>
+    <section class="slds-grid slds-grid_align-center slds-p-around_large">
+        <div class="slds-card slds-shadow_large slds-size_1-of-1 slds-medium-size_2-of-3 slds-large-size_1-of-2 pretty-card">
+            <div class="slds-card__header slds-grid">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__figure icon-wrap">
+                        <lightning-icon icon-name="standard:individual" size="small" variant="inverse"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title">
+                            <span>Candidate Registration</span>
+                        </h2>
+                        <p class="slds-text-body_small slds-text-color_weak">Enter your details and upload your resume</p>
+                    </div>
+                </header>
+            </div>
+
+            <div class="slds-card__body slds-card__body_inner">
+                <template if:false={submitted}>
+                <lightning-record-edit-form object-api-name="Candidate__c" density="auto">
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                type="text"
+                                name="firstName"
+                                label="First Name"
+                                value={firstName}
+                                required
+                                onchange={handleChange}
+                                message-when-value-missing="First Name is required">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                type="text"
+                                name="lastName"
+                                label="Last Name"
+                                value={lastName}
+                                required
+                                onchange={handleChange}
+                                message-when-value-missing="Last Name is required">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning-input
+                                type="email"
+                                name="email"
+                                label="Email"
+                                value={email}
+                                required
+                                onchange={handleChange}
+                                message-when-bad-input="Enter a valid email"
+                                message-when-value-missing="Email is required">
+                            </lightning-input>
+                        </div>
+                    </div>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-file-upload
+                            label="Upload Resume"
+                            name="resumeUpload"
+                            accept={acceptedFormats}
+                            onuploadfinished={handleLocalUploadFinished}
+                            disabled={uploading}
+                            multiple=false>
+                        </lightning-file-upload>
+                        <template if:true={fileName}>
+                            <p class="slds-text-body_small slds-text-color_success slds-m-top_x-small">
+                                Selected: {fileName}
+                            </p>
+                        </template>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                            Accepted: {acceptedFormatsText}. Max file size per org limits.
+                        </p>
+                    </div>
+
+                    <div class="slds-m-top_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                        <div class="slds-text-color_weak slds-text-body_small">
+                            We respect your privacy. Only upload your own resume.
+                        </div>
+                        <div class="slds-button-group" role="group">
+                            <lightning-button
+                                variant="brand"
+                                label="Submit"
+                                onclick={handleSubmitAll}>
+                            </lightning-button>
+                            <lightning-button
+                                class="slds-m-left_x-small"
+                                variant="neutral"
+                                label="Clear"
+                                onclick={handleReset}>
+                            </lightning-button>
+                        </div>
+                    </div>
+
+                </lightning-record-edit-form>
+                </template>
+
+                <template if:true={submitted}>
+                    <div class="slds-p-vertical_large slds-align_absolute-center slds-text-align_center">
+                        <lightning-icon icon-name="utility:success" size="medium" variant="success"></lightning-icon>
+                        <h2 class="slds-text-heading_medium slds-m-top_small">We will be in touch shortly</h2>
+                        <p class="slds-text-body_regular slds-text-color_weak slds-m-top_x-small">
+                            Thank you for submitting your details and resume.
+                        </p>
+                    </div>
+                </template>
+            </div>
+
+            <div class="slds-card__footer"></div>
+        </div>
+    </section>
+</template>
